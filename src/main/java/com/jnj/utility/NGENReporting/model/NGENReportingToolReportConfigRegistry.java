@@ -1,33 +1,33 @@
-package com.jnj.utility.NGENReporting.model;
+package com.avi.utility.AVIReporting.model;
 
 import java.util.List;
 import java.util.Map;
 
-import com.jnj.utility.NGENReporting.dto.NGENReportingToolDtoReportConfig;
-import com.jnj.utility.NGENReporting.dto.NGENReportingToolDtoReportHeader;
+import com.avi.utility.AVIReporting.dto.AVIReportingToolDtoReportConfig;
+import com.avi.utility.AVIReporting.dto.AVIReportingToolDtoReportHeader;
 
-public class NGENReportingToolReportConfigRegistry {
+public class AVIReportingToolReportConfigRegistry {
 
-	public static final Map<NGENReportingToolReportType, NGENReportingToolDtoReportConfig> CONFIG = Map.of(
+	public static final Map<AVIReportingToolReportType, AVIReportingToolDtoReportConfig> CONFIG = Map.of(
 
-			NGENReportingToolReportType.GS1,
-			new NGENReportingToolDtoReportConfig("GS1 Report", "GS1_Report.xlsx",
-					List.of(new NGENReportingToolDtoReportHeader("Project", "PROJECT"),
-							new NGENReportingToolDtoReportHeader("Created Date", "PROJECT_CREATED_DATE"),
-							new NGENReportingToolDtoReportHeader("KDM Description", "ALL_KDM_DESC"),
-							new NGENReportingToolDtoReportHeader("GTIN", "ALL_KDM_GTIN"),
-							new NGENReportingToolDtoReportHeader("Total Kits", "TOTAL_KITS"),
-							new NGENReportingToolDtoReportHeader("GS1 Kits", "GS1_KITS"),
-							new NGENReportingToolDtoReportHeader("Non GS1 Kits", "NON_GS1_KITS"))),
+			AVIReportingToolReportType.GS1,
+			new AVIReportingToolDtoReportConfig("GS1 Report", "GS1_Report.xlsx",
+					List.of(new AVIReportingToolDtoReportHeader("Project", "PROJECT"),
+							new AVIReportingToolDtoReportHeader("Created Date", "PROJECT_CREATED_DATE"),
+							new AVIReportingToolDtoReportHeader("KDM Description", "ALL_KDM_DESC"),
+							new AVIReportingToolDtoReportHeader("GTIN", "ALL_KDM_GTIN"),
+							new AVIReportingToolDtoReportHeader("Total Kits", "TOTAL_KITS"),
+							new AVIReportingToolDtoReportHeader("GS1 Kits", "GS1_KITS"),
+							new AVIReportingToolDtoReportHeader("Non GS1 Kits", "NON_GS1_KITS"))),
 
-			NGENReportingToolReportType.COLDROOM,
-			new NGENReportingToolDtoReportConfig("Coldroom Report", "Coldroom_Report.xlsx",
-					List.of(new NGENReportingToolDtoReportHeader("Month - Year", "MONTH_YEAR"),
-							new NGENReportingToolDtoReportHeader("ColdRoom Module", "COLDROOM"),
-							new NGENReportingToolDtoReportHeader("Produced Kits", "PRODUCED_KIT"))),
+			AVIReportingToolReportType.COLDROOM,
+			new AVIReportingToolDtoReportConfig("Coldroom Report", "Coldroom_Report.xlsx",
+					List.of(new AVIReportingToolDtoReportHeader("Month - Year", "MONTH_YEAR"),
+							new AVIReportingToolDtoReportHeader("ColdRoom Module", "COLDROOM"),
+							new AVIReportingToolDtoReportHeader("Produced Kits", "PRODUCED_KIT"))),
 
-			NGENReportingToolReportType.TOTALKIT,
-			new NGENReportingToolDtoReportConfig("Total Kit Produced", "Total_Kit_Produced.xlsx",
-					List.of(new NGENReportingToolDtoReportHeader("Month - Year", "MONTH_YEAR"),
-							new NGENReportingToolDtoReportHeader("Total Kits Produced", "TOTAL_KITS"))));
+			AVIReportingToolReportType.TOTALKIT,
+			new AVIReportingToolDtoReportConfig("Total Kit Produced", "Total_Kit_Produced.xlsx",
+					List.of(new AVIReportingToolDtoReportHeader("Month - Year", "MONTH_YEAR"),
+							new AVIReportingToolDtoReportHeader("Total Kits Produced", "TOTAL_KITS"))));
 }
