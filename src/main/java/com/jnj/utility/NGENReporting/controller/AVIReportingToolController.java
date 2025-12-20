@@ -1,7 +1,7 @@
-package com.jnj.utility.NGENReporting.controller;
+package com.avi.utility.AVIReporting.controller;
 
-import com.jnj.utility.NGENReporting.model.NGENReportingToolReportType;
-import com.jnj.utility.NGENReporting.service.NGENReportingToolService;
+import com.avi.utility.AVIReporting.model.AVIReportingToolReportType;
+import com.avi.utility.AVIReporting.service.AVIReportingToolService;
 
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.*;
@@ -11,16 +11,16 @@ import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/reports")
-public class NGENReportingToolController {
+public class AVIReportingToolController {
 
-	private final NGENReportingToolService service;
+	private final AVIReportingToolService service;
 
-	public NGENReportingToolController(NGENReportingToolService service) {
+	public AVIReportingToolController(AVIReportingToolService service) {
 		this.service = service;
 	}
 
 	@GetMapping("/export")
-	public ResponseEntity<byte[]> exportReport(@RequestParam NGENReportingToolReportType type,
+	public ResponseEntity<byte[]> exportReport(@RequestParam AVIReportingToolReportType type,
 			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
 			@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate) throws Exception {
 
