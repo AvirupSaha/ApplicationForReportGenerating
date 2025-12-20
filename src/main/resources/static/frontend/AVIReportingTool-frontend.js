@@ -18,7 +18,7 @@ function exportReport() {
 	}
 
 	const url =
-		`/NGENReportingTool/reports/export` +
+		`/AVIReportingTool/reports/export` +
 		`?type=${type}&fromDate=${fromDate}&toDate=${toDate}`;
 
 	showSpinner();
