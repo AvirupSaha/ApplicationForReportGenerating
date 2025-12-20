@@ -219,3 +219,131 @@ select:focus {
     border-color: #3f4fb7;
     box-shadow: 0 0 0 3px rgba(63, 79, 183, 0.2);
 }
+
+
+/*RESPONSIVE DESIGN*/
+body {
+    display: flex;
+    justify-content: center;
+}
+ 
+/*choto phone*/
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.25rem;
+    }
+ 
+    .spinner {
+        font-size: 0.9rem;
+    }
+ 
+    .success-msg,
+    .error-msg,
+    .warning {
+        font-size: 0.9rem;
+    }
+}
+ 
+/*boro phone*/
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+ 
+    .container {
+        width: 100%;
+        min-width: unset;
+        padding: 1.5rem;
+        margin: 2rem auto;
+    }
+ 
+    .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 0.35rem;
+    }
+ 
+    .form-row label {
+        font-size: 0.95rem;
+    }
+ 
+    .form-row input,
+    .form-row select {
+        width: 100%;
+        font-size: 0.95rem;
+    }
+ 
+    button {
+        font-size: 1rem;
+        padding: 0.9rem;
+    }
+}
+ 
+/*tablet*/
+@media (max-width: 1024px) {
+    .container {
+        margin: 2.5rem auto;
+        padding: 1.75rem;
+    }
+ 
+    h2 {
+        font-size: 1.2rem;
+    }
+}
+ 
+/*boro display*/
+@media (min-width: 1440px) {
+    .container {
+        max-width: 32rem;
+        padding: 2.25rem;
+    }
+ 
+    h2 {
+        font-size: 1.7rem;
+    }
+ 
+    .form-row label {
+        font-size: 1.05rem;
+    }
+ 
+    .form-row input,
+    .form-row select {
+        font-size: 1rem;
+        padding: 0.6rem 0.75rem;
+    }
+ 
+    button {
+        font-size: 1.05rem;
+        padding: 1.05rem;
+    }
+}
+ 
+/*----------*/
+@media (min-width: 1800px) {
+    body {
+        background: #eef1f8; /* subtle premium background */
+    }
+ 
+    .container {
+        max-width: 36rem;
+        padding: 2.75rem;
+    }
+ 
+    h2 {
+        font-size: 1.9rem;
+    }
+}
+ 
+/*............all..........*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+ 
+.container {
+    width: 100%;
+    max-width: 26rem;
+}
+ 
