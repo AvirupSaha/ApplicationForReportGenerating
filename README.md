@@ -2,7 +2,6 @@
 This application is designed to generate reports based on dynamic business requirements. It is a full-stack, enterprise-grade web application built using Spring Boot on the backend and basic HTML, CSS and JavaScript on the frontend. The project demonstrates an end-to-end implementation of a reporting system, covering the complete flow from user input on the frontend to database interaction on the backend.
 
 _Key Features:_
-**Full-Stack Architecture
 1. Technology Stack and Architecture-->
 a. Backend implemented using Spring Boot
 b. Frontend developed with HTML, CSS, and JavaScript
