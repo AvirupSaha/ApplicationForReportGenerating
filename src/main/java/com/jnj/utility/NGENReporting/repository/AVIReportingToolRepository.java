@@ -1,24 +1,24 @@
-package com.jnj.utility.NGENReporting.repository;
+package com.avi.utility.AVIReporting.repository;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.jnj.utility.NGENReporting.model.NGENReportingToolReportType;
+import com.avi.utility.AVIReporting.model.AVIReportingToolReportType;
 
 import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
 @Repository
-public class NGENReportingToolRepository {
+public class AVIReportingToolRepository {
 
 	private final JdbcTemplate jdbcTemplate;
 
-	public NGENReportingToolRepository(JdbcTemplate jdbcTemplate) {
+	public AVIReportingToolRepository(JdbcTemplate jdbcTemplate) {
 		this.jdbcTemplate = jdbcTemplate;
 	}
 
-	public List<Map<String, Object>> fetchReportData(NGENReportingToolReportType type, Timestamp fromDate,
+	public List<Map<String, Object>> fetchReportData(AVIReportingToolReportType type, Timestamp fromDate,
 			Timestamp toDate) {
 		return switch (type) {
 		case GS1 -> fetchGS1Report(fromDate, toDate);
@@ -41,8 +41,8 @@ public class NGENReportingToolRepository {
 				               a.KDM_ID,
 				               a.KDM_DESC AS ALL_KDM_DESC,
 				               a.KDM_GTIN AS ALL_KDM_GTIN
-				        FROM CPLCODAC.PP_PROJ b
-				        JOIN CPLCODAC.PP_KDM a
+				        FROM AVIAPP.PP_PROJ b
+				        JOIN AVIAPP.PP_KDM a
 				          ON a.KDM_PR_ID = b.PR_ID
 				        WHERE b.PR_CREATE_DATE >= ?
 				          AND b.PR_CREATE_DATE <  ? + 1
@@ -52,13 +52,13 @@ public class NGENReportingToolRepository {
 				            t1.PROJECT,
 				            t1.PR_ID,
 				            COUNT(*) AS TOTAL_KITS
-				        FROM CPLCODAC.PP_ORDER a
+				        FROM AVIAPP.PP_ORDER a
 				        JOIN t1 ON t1.PR_ID = a.ORD_PR_ID
-				        JOIN CPLCODAC.PE_JOB_THEO c ON c.JOBT_ORD_ID = a.ORD_ID
-				        JOIN CPLCODAC.PE_JOB_EXEC d ON d.JOBE_JOBT_ID = c.JOBT_ID
-				        JOIN CPLCODAC.PE_SERIAL_UNIT e ON e.SUN_JOBE_ID_PROD_BY = d.JOBE_ID
-				        JOIN CPLCODAC.PP_PACK_TYPE_ASS_PROC f ON f.PTAP_ID = a.ORD_PTAP_ID
-				        JOIN CPLCODAC.PP_PACK_TYPE g
+				        JOIN AVIAPP.PE_JOB_THEO c ON c.JOBT_ORD_ID = a.ORD_ID
+				        JOIN AVIAPP.PE_JOB_EXEC d ON d.JOBE_JOBT_ID = c.JOBT_ID
+				        JOIN AVIAPP.PE_SERIAL_UNIT e ON e.SUN_JOBE_ID_PROD_BY = d.JOBE_ID
+				        JOIN AVIAPP.PP_PACK_TYPE_ASS_PROC f ON f.PTAP_ID = a.ORD_PTAP_ID
+				        JOIN AVIAPP.PP_PACK_TYPE g
 				          ON g.PT_ID = f.PTAP_PT_ID
 				         AND g.PT_KDM_ID = t1.KDM_ID
 				        WHERE e.SUN_STAT = 'P'
@@ -69,13 +69,13 @@ public class NGENReportingToolRepository {
 				            t1.PROJECT,
 				            t1.PR_ID,
 				            COUNT(*) AS GS1_KITS
-				        FROM CPLCODAC.PP_ORDER a
+				        FROM AVIAPP.PP_ORDER a
 				        JOIN t1 ON t1.PR_ID = a.ORD_PR_ID
-				        JOIN CPLCODAC.PE_JOB_THEO c ON c.JOBT_ORD_ID = a.ORD_ID
-				        JOIN CPLCODAC.PE_JOB_EXEC d ON d.JOBE_JOBT_ID = c.JOBT_ID
-				        JOIN CPLCODAC.PE_SERIAL_UNIT e ON e.SUN_JOBE_ID_PROD_BY = d.JOBE_ID
-				        JOIN CPLCODAC.PP_PACK_TYPE_ASS_PROC f ON f.PTAP_ID = a.ORD_PTAP_ID
-				        JOIN CPLCODAC.PP_PACK_TYPE g
+				        JOIN AVIAPP.PE_JOB_THEO c ON c.JOBT_ORD_ID = a.ORD_ID
+				        JOIN AVIAPP.PE_JOB_EXEC d ON d.JOBE_JOBT_ID = c.JOBT_ID
+				        JOIN AVIAPP.PE_SERIAL_UNIT e ON e.SUN_JOBE_ID_PROD_BY = d.JOBE_ID
+				        JOIN AVIAPP.PP_PACK_TYPE_ASS_PROC f ON f.PTAP_ID = a.ORD_PTAP_ID
+				        JOIN AVIAPP.PP_PACK_TYPE g
 				          ON g.PT_ID = f.PTAP_PT_ID
 				         AND g.PT_KDM_ID = t1.KDM_ID
 				        WHERE e.SUN_STAT = 'P'
@@ -115,16 +115,16 @@ public class NGENReportingToolRepository {
 				            TRUNC(a.SUN_DATE_CREATE, 'MM') AS month_start,
 				            gl.LOC_NAME AS COLDROOM,
 				            COUNT(DISTINCT a.SUN_SCAN) AS PRODUCED_KIT
-				        FROM CPLCODAC.PE_SERIAL_UNIT a
-				        JOIN CPLCODAC.PE_JOB_EXEC b
+				        FROM AVIAPP.PE_SERIAL_UNIT a
+				        JOIN AVIAPP.PE_JOB_EXEC b
 				            ON a.SUN_JOBT_ID = b.JOBE_JOBT_ID
-				        JOIN CPLCODAC.PE_JOB_EXEC_PG d
+				        JOIN AVIAPP.PE_JOB_EXEC_PG d
 				            ON d.JOBPG_ID = b.JOBE_JOBPG_ID
-				        JOIN CPLCODAC.PE_JOB_EXEC_PG_ALL e
+				        JOIN AVIAPP.PE_JOB_EXEC_PG_ALL e
 				            ON e.JOBAL_ID = d.JOBPG_JOBAL_ID
-				        JOIN CPLCODAC.PE_LOG_LOC f
+				        JOIN AVIAPP.PE_LOG_LOC f
 				            ON e.JOBAL_LOC_ID = f.LLOC_LOC_ID
-				        JOIN CPLCODAC.GE_LOCATION gl
+				        JOIN AVIAPP.GE_LOCATION gl
 				            ON gl.LOC_ID = f.LLOC_LOC_ID
 				        WHERE a.SUN_STAT = 'P'
 				          AND gl.LOC_COLDROOM_YN = 'Y'
@@ -147,7 +147,7 @@ public class NGENReportingToolRepository {
 				    SELECT
 				        TO_CHAR(TRUNC(a.SUN_DATE_CREATE, 'MM'), 'Month - YYYY') AS MONTH_YEAR,
 				        COUNT(*) AS TOTAL_KITS
-				    FROM CPLCODAC.PE_SERIAL_UNIT a
+				    FROM AVIAPP.PE_SERIAL_UNIT a
 				    WHERE a.SUN_STAT = 'P'
 				      AND a.SUN_DATE_CREATE >= ?
 				      AND a.SUN_DATE_CREATE < ? + 1
@@ -165,7 +165,7 @@ public class NGENReportingToolRepository {
 //				    SELECT
 //				        TO_CHAR(TRUNC(a.SUN_DATE_CREATE, 'MM'), 'Month - YYYY') AS MONTH_YEAR,
 //				        COUNT(*) AS TOTAL_KITS
-//				    FROM CPLCODAC.PE_SERIAL_UNIT a
+//				    FROM AVIAPP.PE_SERIAL_UNIT a
 //				    WHERE a.SUN_STAT = 'P'
 //				      AND a.SUN_DATE_CREATE >= ?
 //				      AND a.SUN_DATE_CREATE < ? + 1
