@@ -1,11 +1,11 @@
-package com.jnj.utility.NGENReporting.dto;
+package com.avi.utility.NGENReporting.dto;
 
-public class NGENReportingToolDtoReportHeader {
+public class AVIReportingToolDtoReportHeader {
 
 	private String label;
 	private String field;
 
-	public NGENReportingToolDtoReportHeader(String label, String field) {
+	public AVIReportingToolDtoReportHeader(String label, String field) {
 		this.label = label;
 		this.field = field;
 	}
