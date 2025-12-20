@@ -1,14 +1,14 @@
-package com.jnj.utility.NGENReporting.service.impl;
+package com.avi.utility.AVIReporting.service.impl;
 
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
-import com.jnj.utility.NGENReporting.dto.NGENReportingToolDtoReportConfig;
-import com.jnj.utility.NGENReporting.dto.NGENReportingToolDtoReportHeader;
-import com.jnj.utility.NGENReporting.model.NGENReportingToolReportConfigRegistry;
-import com.jnj.utility.NGENReporting.model.NGENReportingToolReportType;
-import com.jnj.utility.NGENReporting.repository.NGENReportingToolRepository;
-import com.jnj.utility.NGENReporting.service.NGENReportingToolService;
+import com.avi.utility.AVIReporting.dto.AVIReportingToolDtoReportConfig;
+import com.avi.utility.AVIReporting.dto.AVIReportingToolDtoReportHeader;
+import com.avi.utility.AVIReporting.model.AVIReportingToolReportConfigRegistry;
+import com.avi.utility.AVIReporting.model.AVIReportingToolReportType;
+import com.avi.utility.AVIReporting.repository.AVIReportingToolRepository;
+import com.avi.utility.AVIReporting.service.AVIReportingToolService;
 import java.io.ByteArrayOutputStream;
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -16,19 +16,19 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class NGENReportingToolServiceImpl implements NGENReportingToolService {
+public class AVIReportingToolServiceImpl implements AVIReportingToolService {
 
-	private final NGENReportingToolRepository repository;
+	private final AVIReportingToolRepository repository;
 
-	public NGENReportingToolServiceImpl(NGENReportingToolRepository repository) {
+	public AVIReportingToolServiceImpl(AVIReportingToolRepository repository) {
 		this.repository = repository;
 	}
 
 	@Override
-	public byte[] generateExcel(NGENReportingToolReportType type, LocalDate fromDate, LocalDate toDate)
+	public byte[] generateExcel(AVIReportingToolReportType type, LocalDate fromDate, LocalDate toDate)
 			throws Exception {
 
-		NGENReportingToolDtoReportConfig config = NGENReportingToolReportConfigRegistry.CONFIG.get(type);
+		AVIReportingToolDtoReportConfig config = AVIReportingToolReportConfigRegistry.CONFIG.get(type);
 
 		if (config == null) {
 			throw new IllegalArgumentException("No report configuration for type: " + type);
@@ -55,7 +55,7 @@ public class NGENReportingToolServiceImpl implements NGENReportingToolService {
 		headerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
 		Row headerRow = sheet.createRow(0);
-		List<NGENReportingToolDtoReportHeader> headers = config.getHeaders();
+		List<AVIReportingToolDtoReportHeader> headers = config.getHeaders();
 
 		for (int i = 0; i < headers.size(); i++) {
 			Cell cell = headerRow.createCell(i);
