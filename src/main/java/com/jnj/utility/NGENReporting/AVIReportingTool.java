@@ -1,20 +1,20 @@
-package com.jnj.utility.NGENReporting;
+package com.avi.utility.AVIReporting;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
-@SpringBootApplication(scanBasePackages = "com.jnj.utility.NGENReporting")
-public class NGENReportingTool extends SpringBootServletInitializer {
+@SpringBootApplication(scanBasePackages = "com.avi.utility.AVIReporting")
+public class AVIReportingTool extends SpringBootServletInitializer {
 
     @Override
     protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
-        return application.sources(NGENReportingTool.class);
+        return application.sources(AVIReportingTool.class);
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(NGENReportingTool.class, args);
+        SpringApplication.run(AVIReportingTool.class, args);
     }
 }
 
