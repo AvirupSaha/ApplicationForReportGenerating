@@ -13,10 +13,10 @@
 	</parent>
 
 	<groupId>com.avi.utility</groupId>
-	<artifactId>NGENReportingTool</artifactId>
+	<artifactId>AVIReportingTool</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
-	<name>NGENReportingTool</name>
+	<name>AVIReportingTool</name>
 
 	<properties>
 		<java.version>17</java.version>
