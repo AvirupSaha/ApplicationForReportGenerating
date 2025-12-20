@@ -35,5 +35,10 @@ _Purpose of the Project:_
 This repository serves as a reference implementation for building enterprise-grade reporting applications using Spring Boot. It showcases best practices in backend layering, REST API design, frontend-to-backend integration and secure, optimized deployment.
 
 _Application Flow:_
+
+
+
+
+
 <img width="421" height="623" alt="image" src="https://github.com/user-attachments/assets/4da67c9d-e506-495f-9ca3-d59eaa650563" />
 
