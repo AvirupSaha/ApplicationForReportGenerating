@@ -23,10 +23,10 @@ public class AVIReportingToolReportConfigRegistry {
 			AVIReportingToolReportType.COLDROOM,
 			new AVIReportingToolDtoReportConfig("Coldroom Report", "Coldroom_Report.xlsx",
 					List.of(new AVIReportingToolDtoReportHeader("Month - Year", "MONTH_YEAR"),
-							new AVIReportingToolDtoReportHeader("ColdRoom Module", "COLDROOM"),
+							new AVIReportingToolDtoReportHeader("Cold Room Module", "COLDROOM"),
 							new AVIReportingToolDtoReportHeader("Produced Kits", "PRODUCED_KIT"))),
 
-			AVIReportingToolReportType.TOTALKIT,
+			AVIReportingToolReportType.TOTALKITPRODUCED,
 			new AVIReportingToolDtoReportConfig("Total Kit Produced", "Total_Kit_Produced.xlsx",
 					List.of(new AVIReportingToolDtoReportHeader("Month - Year", "MONTH_YEAR"),
 							new AVIReportingToolDtoReportHeader("Total Kits Produced", "TOTAL_KITS"))));
