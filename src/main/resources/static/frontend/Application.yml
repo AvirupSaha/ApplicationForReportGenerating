@@ -1,0 +1,3 @@
+report:
+  export:
+    network-base-path: "\\\\xy.avi.com\\avidfsroot\\xy\\arnds\\india\\all\\Public\\Exchange\\Avirup\\Aviapp_reporting_tool_exports_test"
